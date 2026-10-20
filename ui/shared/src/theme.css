@@ -1,0 +1,116 @@
+/* Acalc WebDAQ palette, mapped to shadcn-svelte semantic design tokens.
+   Source: logger-webdaq/app/internal/logger/assets/index.html, first <style> block. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --acalc-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --acalc-font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", monospace;
+  --radius: 10px;
+  --background: #edf2f2;
+  --foreground: #172c34;
+  --card: #ffffff;
+  --card-foreground: #172c34;
+  --popover: #ffffff;
+  --popover-foreground: #172c34;
+  --primary: #007f75;
+  --primary-foreground: #ffffff;
+  --secondary: #e7f3ef;
+  --secondary-foreground: #205848;
+  --muted: #f3f8f7;
+  --muted-foreground: #52656c;
+  --accent: #eaf5f2;
+  --accent-foreground: #00746d;
+  --destructive: #a43530;
+  --border: #d4e0df;
+  --input: #b8cdca;
+  /* Use WebDAQ's darker teal for a focus indicator with clear contrast. */
+  --ring: #007f75;
+  --success: #e7f3ef;
+  --success-foreground: #205848;
+  --success-border: #bed5d0;
+  --warning: #fff0d5;
+  --warning-foreground: #775118;
+  --warning-border: #edd39d;
+  --header: #133c42;
+  --header-foreground: #ffffff;
+  --header-muted: #accbc9;
+  --chart-1: #007f75;
+  --chart-2: #133c42;
+  --chart-3: #d49c1a;
+  --chart-4: #a43530;
+  --chart-5: #65777e;
+}
+
+@theme inline {
+  --font-sans: var(--acalc-font-sans);
+  --font-mono: var(--acalc-font-mono);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.4);
+  --radius-3xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.2);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-muted: var(--header-muted);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--acalc-font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  body {
+    margin: 0;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}

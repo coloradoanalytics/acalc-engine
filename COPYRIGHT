@@ -1,0 +1,15 @@
+Copyright (C) 2026 Colorado Analytics
+Contact: contact@coan.co
+
+acalc-engine is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License version 3 as published
+by the Free Software Foundation (SPDX-License-Identifier: GPL-3.0-only).
+
+acalc-engine is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for the full terms.
+
+This license covers Colorado Analytics' acalc-engine source and documentation.
+Third-party dependencies retain their own copyright and license notices.
+Calculation engine plugins are separate programs distributed under their
+own licenses; consult each plugin's license, including engine-iso's.

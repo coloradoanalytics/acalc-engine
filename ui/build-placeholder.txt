@@ -1,0 +1,1 @@
+Run make ui before building the Go executable to embed the dashboard.

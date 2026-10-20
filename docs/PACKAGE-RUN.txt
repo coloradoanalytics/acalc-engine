@@ -1,0 +1,51 @@
+Acalc Engine Community - quick start
+
+Start with the QGIS plugin and complete setup guide:
+https://github.com/coloradoanalytics/acalc-qgis#install-and-run-acalc
+Plugin ZIP: https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.8.3/acalc-qgis-0.8.3.zip
+Keep the plugin ZIP zipped and install it through QGIS Plugins > Manage and
+Install Plugins > Install from ZIP. Enable Acalc and open its panel.
+
+1. Download engine-iso for the same operating system from:
+   https://github.com/coloradoanalytics/engine-iso/tree/main/releases
+   Linux x86-64: releases/0.1.0/engine-iso-0.1.0-linux-x86_64.tar.gz
+   Windows x86-64: releases/0.1.0/engine-iso-0.1.0-windows-x86_64.zip
+
+2. Extract the entire engine archive into the service's included engines/ folder.
+   Keep the archive root folder and license file. The layout should be:
+   Linux: engines/engine-iso-0.1.0-linux-x86_64/engine-iso-0.1.0
+   Windows: engines/engine-iso-0.1.0-windows-x86_64/engine-iso-0.1.0.exe
+   Windows Extract All's additional outer folder is supported too. No compiler,
+   Git or Node.js is needed. Use the engine download for your operating system.
+
+3. Windows: open acalc-engine.exe after extracting the ZIP.
+   Linux: open a terminal in this folder and run ./acalc-engine
+   You can launch from any working directory. Keep the console open. Press Ctrl+C to stop the service.
+
+4. Open http://127.0.0.1:8342 in your browser.
+   Engines scans installed versions when opened. After extracting another archive
+   into engines/, use Refresh. Toggle an engine on or off to persist its enabled
+   state. When multiple versions are detected, choose a version in the dropdown;
+   it saves immediately. A single version is shown as text. Version changes keep
+   a disabled engine disabled and preserve existing engine selections. Switching
+   a running engine's version interrupts its active calculations.
+   The overview lists the local API address under Connection Settings.
+
+5. In the Acalc QGIS plugin, set the service address to:
+   http://127.0.0.1:8343
+   Leave the API key empty. The service accepts only local connections.
+
+The production web interface is embedded in acalc-engine. Settings and request
+history are saved in acalc-engine-data beside it. Jobs/results are in memory;
+download results before stopping. Do not use a Pro data directory with Community.
+If another service is using ports 8342/8343, stop it or choose different ports
+in acalc-engine.toml. The engines are separate programs with their own licenses.
+
+Service source, checksums and build instructions:
+https://github.com/coloradoanalytics/acalc-engine/tree/main/releases
+See BUILD-INFO.json beside the downloads for source hashes and toolchain details.
+Each archive contains only the executable, consolidated LICENSES.txt notices
+and a real empty engines/ directory. Automatic discovery includes up to two
+folder levels below engines/ without following symlinks; ambiguous versions
+require an explicit selection on Engines.
+Configuration is optional; sample configuration and guides remain in the repo.

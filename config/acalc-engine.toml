@@ -1,0 +1,20 @@
+# Community runs on the same computer as QGIS. Both hosts must be loopback.
+# Command-line options override these settings.
+[api]
+host = "127.0.0.1"
+port = 8343
+
+[admin]
+host = "127.0.0.1"
+port = 8342
+# Optional password for the local web interface:
+# password = "your-password"
+# password_file = "admin.password"
+
+[data]
+# Engine paths and job limits are saved in settings.json.
+# Select the exact engine executable on the Engines page, including its version
+# (for example engine-iso-0.1.0.exe). Existing configured paths remain pinned.
+# First-run discovery accepts one versioned community engine or the legacy alias.
+# Default: acalc-engine-data beside the executable.
+# dir = "acalc-engine-data"
