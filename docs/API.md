@@ -36,8 +36,12 @@ Default base URL: `http://127.0.0.1:8343`, set with `[api]` in
 | `GET /v1/calculations/{id}/artifacts/{name}` | `200` file | One artifact of a completed calculation, such as an area raster. |
 | `DELETE /v1/calculations/{id}` | `200` snapshot | Cancel unfinished work. |
 
-The default engine (`iso` unless changed on the admin pages) serves the
-unprefixed routes, so the QGIS plugin needs no change. This edition has no farm routes.
+The saved default engine serves the unprefixed routes for older clients. On a
+fresh installation ISO is preferred when installed; a room-only installation
+uses room. Existing saved defaults remain unchanged. New clients select a
+compatible engine explicitly and follow its per-engine capability and calculation
+links; the service never chooses an engine by inspecting a calculation payload.
+This edition has no farm routes.
 
 `GET /healthz`:
 
@@ -69,6 +73,12 @@ service; unavailable fields are null. Follow the per-engine capability link for
 its complete supported calculation profile, including `implementation.version`.
 Links remain origin-relative. The unprefixed capability/submission routes still
 use the configured default engine for older clients.
+
+Multiple calculation families may be listed together, such as `engine-iso` and
+`engine-room`. Fetch each selected entry's complete capability document to check
+supported calculations, geometry and bands. A room engine need not expose ISO's
+atmospheric-absorption fields or ISO result schema. An unavailable or disabled
+selected engine fails explicitly; it never falls back to the default engine.
 
 ## Submitting
 

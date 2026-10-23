@@ -33,7 +33,7 @@ func TestMain(m *testing.M) {
 		}
 		os.Exit(0)
 	}
-	if os.Getenv("ACALC_INVENTORY_FIXTURE") == "1" && strings.HasPrefix(filepath.Base(os.Args[0]), "engine-iso-") {
+	if os.Getenv("ACALC_INVENTORY_FIXTURE") == "1" && (strings.HasPrefix(filepath.Base(os.Args[0]), "engine-iso-") || strings.HasPrefix(filepath.Base(os.Args[0]), "engine-room-")) {
 		version := "4.5.6"
 		if strings.Contains(filepath.Base(os.Args[0]), "2.0.0") {
 			version = "7.8.9"

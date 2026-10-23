@@ -56,11 +56,12 @@
         ?.candidates ?? []
     );
   }
-  function nextName() {
-    let name = 'iso',
+  function nextName(group: string) {
+    const base = group.replace(/^engine-/, '');
+    let name = base,
       n = 2;
     while (snapshot.engines.some((e) => e.spec.name === name))
-      name = 'iso-' + n++;
+      name = base + '-' + n++;
     return name;
   }
 </script>
@@ -97,7 +98,7 @@
     {#each inventory?.groups ?? [] as group}
       {#if !group.id.startsWith('custom:') && !snapshot.engines.some((e) => groupFor(e.spec.name, e.spec.path) === group.id)}
         <EngineSelection
-          name={nextName()}
+          name={nextName(group.id)}
           title={group.title}
           candidates={group.candidates}
           {submit}

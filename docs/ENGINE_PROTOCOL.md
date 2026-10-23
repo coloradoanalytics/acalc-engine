@@ -1,6 +1,7 @@
 # Engine protocol, version 1
 
-How `acalc-engine` controls a calculation engine such as `engine-iso`. An
+How `acalc-engine` controls a calculation engine such as `engine-iso` or
+`engine-room`. An
 engine is a local program that acalc-engine starts as a child process and
 talks to over the child's **standard input and output**. Engines never open
 network ports: acalc-engine serves local clients.
@@ -67,6 +68,13 @@ calculation code. Other members, including `divisible`, are informational in Com
 `ok` is the engine's capability document, served to clients as
 `GET /v1/engines/{name}/capabilities`. acalc-engine adds its own `transport`
 member.
+
+Capability documents and calculation payloads are engine-owned. A service can
+host different calculation families concurrently without sharing their numerical
+schemas. Clients must check the chosen engine's supported profile and use its
+per-engine HTTP links. For a monolithic engine such as the room engine, `hello`
+reports `divisible: false`; implementing this protocol does not imply support for
+Pro's separate farm operations.
 
 ### `calculate`
 

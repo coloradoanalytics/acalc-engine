@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"runtime"
 	"strings"
 	"sync"
@@ -49,25 +48,6 @@ type EngineInventory struct {
 	Warnings   []string           `json:"warnings"`
 }
 
-var inventoryVersion = regexp.MustCompile(`^engine-iso-((0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?)$`)
-
-func inventoryIdentity(path string) (string, string) {
-	name := filepath.Base(path)
-	if runtime.GOOS == "windows" {
-		if !strings.EqualFold(filepath.Ext(name), ".exe") {
-			return "", ""
-		}
-		name = strings.ToLower(strings.TrimSuffix(name, filepath.Ext(name)))
-	}
-	if name == "engine-iso" {
-		return "engine-iso", ""
-	}
-	if match := inventoryVersion.FindStringSubmatch(name); match != nil {
-		return "engine-iso", match[1]
-	}
-	return "", ""
-}
-
 func canonicalProgram(path string) string {
 	path, _ = filepath.Abs(path)
 	if real, err := filepath.EvalSymlinks(path); err == nil {
@@ -99,7 +79,12 @@ func scanEngineInventory(ctx context.Context, dir string, specs []EngineSpec) En
 		if !ok {
 			i = len(out.Groups)
 			groups[group] = i
-			title := "ISO 9613-2 · Community"
+			title := group
+			for _, family := range engineFamilies {
+				if family.ID == group {
+					title = family.Title
+				}
+			}
 			if strings.HasPrefix(group, "custom:") {
 				title = "Custom · " + strings.TrimPrefix(group, "custom:")
 			}

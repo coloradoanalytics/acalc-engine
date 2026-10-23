@@ -49,3 +49,11 @@ and a real empty engines/ directory. Automatic discovery includes up to two
 folder levels below engines/ without following symlinks; ambiguous versions
 require an explicit selection on Engines.
 Configuration is optional; sample configuration and guides remain in the repo.
+
+Room calculations: install the matching engine-room runtime archive in engines/
+the same way as ISO, retaining its archive folder, libraries and notices. ISO and
+room have independent switches and version selections on Engines. In an existing
+installation, use Refresh and enable the detected room engine. Clients fetch
+that engine's capabilities and submit to its returned calculation link; existing
+ISO selections and disabled engines are preserved. The service forwards each
+engine's request/result JSON unchanged and keeps calculations local.

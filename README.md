@@ -1,8 +1,8 @@
 # Acalc Engine Community
 
-Acalc Engine Community is the local calculation service for QGIS, owned and
-maintained by **Colorado Analytics**. It runs on the same computer as QGIS and
-launches separately installed calculation engines. The service does not
+Acalc Engine Community is the local calculation service for Acalc clients,
+owned and maintained by **Colorado Analytics**. It runs on the same computer as
+the client and launches separately installed calculation engines. The service does not
 interpret calculation inputs or results.
 
 ## Download and run
@@ -68,8 +68,9 @@ install additional supported versions by extracting their archives into
 Startup discovery checks `engines/` beside the service, including up to two
 subfolder levels (the archive root and optional Windows Extract All wrapper),
 then the service's own folder. Direct files and all supported subfolders form
-one selection scope: a unique legacy alias wins; otherwise one stable
-`engine-iso-X.Y.Z` executable is accepted. Multiple matching aliases or stable
+one selection scope for each engine family: a unique legacy alias wins;
+otherwise one stable `engine-iso-X.Y.Z` or `engine-room-X.Y.Z` executable is
+accepted for that family. Multiple matching aliases or stable
 versions require selecting an explicit path on **Engines**. Community excludes
 `engine-iso-pro-*`, non-executable files and other platforms' filenames. Discovery
 does not follow file or directory symlinks. Each scope is bounded to 64 folders,
@@ -77,12 +78,15 @@ does not follow file or directory symlinks. Each scope is bounded to 64 folders,
 For `PATH`, exact alias lookup comes first, followed by versioned discovery in
 absolute folders in order. Prereleases require an explicit selection.
 
-First-run discovery saves the selected concrete path. If the service first ran
+First-run discovery saves each installed family's selected concrete path. ISO
+and room engines can coexist, with separate enable switches and version choices.
+If the service first ran
 before an engine was installed, extract it into `engines/` and restart; an empty
 saved engine list is populated automatically. Existing configured entries,
 including disabled or missing selected files, are preserved. A concrete absolute or
 relative path, or an exact versioned filename, is never replaced by a different
-installed version. Bare `engine-iso` remains a discovery alias for legacy settings. To upgrade,
+installed version. Bare `engine-iso` and `engine-room` remain discovery aliases.
+To upgrade,
 select the new executable on the Engines page; an old legacy alias can otherwise
 shadow a new versioned file. The displayed version comes from the running
 engine's handshake, not its filename or the service version.
@@ -101,6 +105,23 @@ separate hello probes (four at a time, two seconds each, five seconds total,
 up to 64 candidates). Filename versions remain hints until the engine reports its
 actual version. There is no custom engine entry form or editable default/limits
 page. Clients submit calculations to their chosen engine's API route.
+
+### Room engine
+
+The source build also discovers `engine-room` / `engine-room-X.Y.Z` (with
+`.exe` on Windows). Extract its runtime archive into the same `engines/`
+folder, retaining any required libraries and license files beside its executable.
+The archive root and optional Windows extraction wrapper are supported just as
+for ISO. Restart a fresh installation, or use **Engines → Refresh** and enable
+the room engine in an existing installation. Existing saved ISO selections and
+disabled engines are preserved.
+
+Clients select the room entry from `GET /v1/engines`, read its capability link,
+and submit only to that entry's calculation link. The engine owns supported
+geometry, bands, units, method, version and result interpretation; the service
+passes its JSON and artifacts through unchanged. Room calculations run as local
+jobs with the same progress, cancellation and error routes as ISO. Community
+does not distribute jobs to farm nodes.
 
 Maintainers can rebuild both downloadable archives with `make package`
 (also requires Python 3). See [release instructions](docs/RELEASING.md).

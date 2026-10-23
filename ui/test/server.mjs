@@ -16,16 +16,18 @@ copyFileSync(
   service
 );
 mkdirSync(join(dir, 'engines'));
-for (const [filename, version] of [
-  ['1.0.0', '4.5.6'],
-  ['2.0.0', '7.8.9']
+for (const [family, filename, version] of [
+  ['iso', '1.0.0', '4.5.6'],
+  ['iso', '2.0.0', '7.8.9'],
+  ['room', '1.0.0', '4.5.6'],
+  ['room', '2.0.0', '7.8.9']
 ]) {
   execFileSync(process.env.ACALC_UI_TEST_GO || 'go', [
     'build',
     '-ldflags',
-    `-X main.version=${version}`,
+    `-X main.version=${version} -X main.family=${family}`,
     '-o',
-    join(dir, 'engines', `engine-iso-${filename}`),
+    join(dir, 'engines', `engine-${family}-${filename}`),
     './test/fixtures/engine'
   ]);
 }

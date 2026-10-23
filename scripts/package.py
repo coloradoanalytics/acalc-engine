@@ -93,8 +93,10 @@ Verify archive hashes with `sha256sum -c SHA256SUMS`, or PowerShell
 Source file and runtime-input hashes identify the preserved executables when
 only packaging changes. Source links follow the public `main` branch.
 Each archive contains only the service executable, consolidated `LICENSES.txt`,
-and a real empty `engines/` directory. A single stable ISO engine is selected
-and started automatically; choose a version on **Engines** if several are installed.
+and a real empty `engines/` directory. Each installed family (ISO or room) is
+selected independently on a fresh installation; choose a version on **Engines**
+if several are installed. Install room engine runtime archives into `engines/`
+in the same way, preserving their extracted folder and any required libraries.
 Existing configured and disabled selections are preserved across restarts.
 Configuration is optional; the service creates its data directory on first run.
 API/protocol guides and the sample config remain in the repository.

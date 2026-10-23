@@ -7,15 +7,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"runtime"
 	"sort"
 	"strings"
 )
-
-// Only the community edition and stable release names are discovered implicitly.
-// Other editions, prereleases and specific versions require an explicit path.
-var communityVersionedProgram = regexp.MustCompile(`^engine-iso-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`)
 
 func resolveProgram(path string) (string, error) {
 	return resolveProgramInDir(path, exeDir())
@@ -32,8 +27,8 @@ func resolveProgramInDir(path, dir string) (string, error) {
 		}
 		return beside, nil
 	}
-	auto := path == "engine-iso" || (runtime.GOOS == "windows" && path == "engine-iso.exe")
-	_, explicitVersion := inventoryIdentity(path)
+	family, explicitVersion := inventoryIdentity(platformProgramName(path))
+	auto := family != "" && explicitVersion == ""
 	for _, directory := range []string{filepath.Join(dir, "engines"), dir} {
 		if auto || explicitVersion != "" {
 			depth := 0
@@ -63,7 +58,7 @@ func resolveProgramInDir(path, dir string) (string, error) {
 			if !filepath.IsAbs(directory) {
 				continue
 			}
-			if found, err := versionedProgram(directory); found != "" || err != nil {
+			if found, err := versionedProgram(directory, path); found != "" || err != nil {
 				return found, err
 			}
 		}
@@ -141,6 +136,7 @@ func installedProgramPaths(dir string, depth int) ([]string, error) {
 
 func chooseProgram(paths []string, exact string, auto bool, dir string) (string, error) {
 	exacts, versions := []string{}, []string{}
+	family, _ := inventoryIdentity(platformProgramName(exact))
 	for _, path := range paths {
 		name := filepath.Base(path)
 		if runtime.GOOS == "windows" {
@@ -153,7 +149,8 @@ func chooseProgram(paths []string, exact string, auto bool, dir string) (string,
 		if name == requested {
 			exacts = append(exacts, path)
 		}
-		if auto && communityVersionedProgram.MatchString(name) {
+		group, version := inventoryIdentity(path)
+		if auto && group == family && stableVersion.MatchString(version) {
 			versions = append(versions, path)
 		}
 	}
@@ -167,17 +164,17 @@ func chooseProgram(paths []string, exact string, auto bool, dir string) (string,
 		return versions[0], nil
 	}
 	if len(versions) > 1 {
-		return "", fmt.Errorf("multiple versioned engine-iso executables in %s; configure an explicit engine path", dir)
+		return "", fmt.Errorf("multiple versioned %s executables in %s; configure an explicit engine path", family, dir)
 	}
 	return "", nil
 }
 
-func versionedProgram(dir string) (string, error) {
+func versionedProgram(dir, alias string) (string, error) {
 	paths, err := installedProgramPaths(dir, 0)
 	if err != nil {
 		return "", err
 	}
-	return chooseProgram(paths, "", true, dir)
+	return chooseProgram(paths, alias, true, dir)
 }
 
 func existingProgram(path string) string {

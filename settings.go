@@ -46,35 +46,40 @@ func DefaultSettings() Settings {
 
 // First-run discovery includes supported engine executables installed in an
 // engines directory beside the service, beside the service, or on PATH.
-// Other compatible engines can be added in the UI.
+// Existing configured selections are preserved; additional families can be enabled
+// from the installed-engine inventory.
 func installedDefaults() Settings {
 	return installedDefaultsInDir(exeDir())
 }
 
 func installedDefaultsInDir(dir string) Settings {
 	s := DefaultSettings()
-	program, err := resolveProgramInDir("engine-iso", dir)
-	if err != nil {
-		// Keep an entry so startup/listing reports an ambiguous installation rather
-		// than pretending that no engine was installed or choosing a version.
-		return s
-	}
-	installed := false
-	if filepath.IsAbs(program) {
-		if st, err := os.Stat(program); err == nil && !st.IsDir() {
-			installed = runtime.GOOS == "windows" || st.Mode()&0111 != 0
+	s.Engines, s.DefaultEngine = []EngineSpec{}, ""
+	for _, family := range engineFamilies {
+		program, err := resolveProgramInDir(family.ID, dir)
+		if err == nil {
+			installed := false
+			if filepath.IsAbs(program) {
+				if st, err := os.Stat(program); err == nil && st.Mode().IsRegular() {
+					installed = runtime.GOOS == "windows" || st.Mode()&0111 != 0
+				}
+			} else if found, err := exec.LookPath(program); err == nil {
+				program, installed = found, true
+			}
+			if !installed {
+				continue
+			}
+		} else {
+			// Keep an alias entry for an ambiguous installation, so it remains
+			// visible and can be resolved in the installed-engine selector.
+			program = family.ID
 		}
-	} else {
-		_, err := exec.LookPath(program)
-		installed = err == nil
-	}
-	if !installed {
-		s.Engines = []EngineSpec{}
-		s.DefaultEngine = ""
-	} else {
-		// Pin first-run selection. Installing another version must not silently
-		// change an existing configuration on a later restart.
-		s.Engines[0].Path = program
+		if len(s.Engines) == 0 {
+			s.DefaultEngine = family.Name
+		}
+		// Pin each family independently. Another installed family or version
+		// never replaces an existing explicit selection or legacy default.
+		s.Engines = append(s.Engines, EngineSpec{Name: family.Name, Path: program, Args: []string{}, Enabled: true})
 	}
 	return s
 }
