@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-const Version = "0.1.2"
+const Version = "0.1.3"
 
 type object = map[string]any
 type Diagnostic = protocol.Diagnostic

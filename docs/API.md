@@ -46,7 +46,7 @@ This edition has no farm routes.
 `GET /healthz`:
 
 ```json
-{"status":"ok","service":"acalc-engine","version":"0.1.2","key_required":false,
+{"status":"ok","service":"acalc-engine","version":"0.1.3","key_required":false,
  "role":"calculation","accepts_farm_work":false,"default_engine":"iso",
  "engines":[{"name":"iso","state":"ready","version":"0.1.0"}],
  "method":"ISO 9613-2:2024","atmosphere":"ISO 9613-1:1993"}
