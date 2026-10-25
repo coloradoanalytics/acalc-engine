@@ -27,3 +27,5 @@
 *.gpkg-wal
 *.gpkg-shm
 *.gpkg-journal
+
+.team/
