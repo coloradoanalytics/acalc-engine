@@ -29,3 +29,5 @@
 *.gpkg-journal
 
 .team/
+
+.codex/
