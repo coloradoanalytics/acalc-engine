@@ -39,6 +39,31 @@ test('overview shows Connection Settings and calculations without extra pages', 
   expect(errors).toEqual([]);
 });
 
+test('reports found engines and files that fail to load, not absent ones', async ({
+  page,
+  request
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('cell', { name: 'Test engine' })).toBeVisible();
+  const broken = page.getByRole('row', { name: /^broken/ });
+  await expect(broken.locator('.error')).toBeVisible();
+  await expect(broken.getByText('failed', { exact: true })).toBeVisible();
+  await expect(page.getByText('absent')).toHaveCount(0);
+  await expect(page.getByText(/No engines/)).toHaveCount(0);
+  const response = await request.get('http://127.0.0.1:18343/v1/engines');
+  const names = (await response.json()).engines.map(
+    (engine: { name: string }) => engine.name
+  );
+  expect(names).toEqual(expect.arrayContaining(['mock', 'broken']));
+  expect(names).not.toContain('absent');
+  await page.goto('/engines');
+  await expect(page.getByRole('article', { name: /mock/ })).toBeVisible();
+  await expect(
+    page.getByRole('article', { name: /broken/ }).locator('.error')
+  ).toBeVisible();
+  await expect(page.getByText(/absent/)).toHaveCount(0);
+});
+
 test('detected engine rows have a left toggle and plain version for one executable', async ({
   page
 }) => {

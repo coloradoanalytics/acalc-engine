@@ -72,7 +72,7 @@ func (a *App) health(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	engines := []object{}
-	for _, e := range a.Engines() {
+	for _, e := range a.FoundEngines() {
 		st := e.Status()
 		engines = append(engines, object{"name": e.Name, "state": st.State, "version": st.Hello["version"]})
 	}
@@ -82,7 +82,7 @@ func (a *App) health(w http.ResponseWriter, r *http.Request) {
 }
 func (a *App) engineList(w http.ResponseWriter, r *http.Request) {
 	list := []object{}
-	engines := a.Engines()
+	engines := a.FoundEngines()
 	a.warmEngineList(r.Context(), engines)
 	for _, e := range engines {
 		s := e.Status()

@@ -60,6 +60,18 @@ func (a *App) Engines() []*Engine {
 	return out
 }
 
+// FoundEngines omits configured engines whose program is not installed. Absence
+// is not a fault: such entries are kept in settings but are not reported.
+func (a *App) FoundEngines() []*Engine {
+	found := []*Engine{}
+	for _, e := range a.Engines() {
+		if e.found() {
+			found = append(found, e)
+		}
+	}
+	return found
+}
+
 // Shutdown refuses new jobs and propagates cancellation; Close also stops engines.
 func (a *App) Shutdown() { a.Jobs.Shutdown(); a.cancel() }
 func (a *App) Close() {

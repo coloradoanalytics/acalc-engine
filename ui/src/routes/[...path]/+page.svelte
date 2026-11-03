@@ -25,9 +25,15 @@
   let id = $derived(decodeURIComponent(path.split('/')[2] ?? ''));
   let job = $derived(snapshot?.jobs.find((j) => j.id === id));
   let disabled = $derived(pending || !connected);
+  let foundEngines = $derived(snapshot?.engines.filter((e) => e.found) ?? []);
   let running = $derived(snapshot?.jobs.filter((j) => !['completed', 'failed', 'cancelled'].includes(j.state)) ?? []);
   let apiURL = $derived(`http://${snapshot?.connection.api_host === '::1' ? '[::1]' : '127.0.0.1'}:${snapshot?.connection.api_port ?? 8343}`);
   const navigation = [['/', 'Overview'], ['/engines', 'Engines'], ['/requests', 'Calculations']];
+  // Engines start on demand, so a file that cannot load would otherwise look idle.
+  $effect(() => {
+    if (authenticated && token && section === '/')
+      void fetch('/ui/actions/engines/check', { method: 'POST', body: new URLSearchParams({ token }) }).catch(() => {});
+  });
   function receive(next: Snapshot) {
     snapshot = next;
   }
@@ -111,8 +117,8 @@
     {:else if section === '/'}
       <h1>Overview</h1>
       <Panel title="Engines">
-        {#if snapshot.engines.length}<table><thead><tr><th>Engine</th><th>Version</th><th>Status</th></tr></thead><tbody>
-          {#each snapshot.engines as item}<tr><td>{String(item.status.Hello?.title ?? item.spec.name)}{#if item.status.State === 'failed' && item.status.Message}<p class="error">{item.status.Message}</p>{/if}</td><td>{String(item.status.Hello?.version ?? '—')}</td><td><Status state={item.status.State} /></td></tr>{/each}
+        {#if foundEngines.length}<table><thead><tr><th>Engine</th><th>Version</th><th>Status</th></tr></thead><tbody>
+          {#each foundEngines as item}<tr><td>{String(item.status.Hello?.title ?? item.spec.name)}{#if item.status.State === 'failed' && item.status.Message}<p class="error">{item.status.Message}</p>{/if}</td><td>{String(item.status.Hello?.version ?? '—')}</td><td><Status state={item.status.State} /></td></tr>{/each}
         </tbody></table>{:else}<p>No engines detected.</p>{/if}
       </Panel>
       <Panel title="Connection Settings"><div class="endpoint"><code>{apiURL}</code></div></Panel>

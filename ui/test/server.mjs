@@ -33,6 +33,8 @@ for (const [family, filename, version] of [
 }
 const controlFile = join(tmpdir(), 'acalc-ui-test-control-18342.json');
 writeFileSync(controlFile, JSON.stringify({ pid: process.pid, dir }));
+const brokenEngine = join(dir, 'broken-engine');
+writeFileSync(brokenEngine, 'not a program', { mode: 0o755 });
 writeFileSync(
   join(dir, 'settings.json'),
   JSON.stringify({
@@ -45,6 +47,18 @@ writeFileSync(
         args: [],
         enabled: true,
         threads: 2
+      },
+      {
+        name: 'broken',
+        path: brokenEngine,
+        args: [],
+        enabled: true
+      },
+      {
+        name: 'absent',
+        path: join(dir, 'not-installed', 'engine-absent'),
+        args: [],
+        enabled: true
       }
     ],
   })

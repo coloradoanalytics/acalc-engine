@@ -95,8 +95,8 @@ func scanEngineInventory(ctx context.Context, dir string, specs []EngineSpec) En
 		seen[key] = c
 		return c
 	}
-	// Configured paths are retained first, including missing paths and custom
-	// programs outside scan folders. Use their own arguments for isolated probes.
+	// Configured paths are retained first, including custom programs outside
+	// scan folders. Use their own arguments for isolated probes.
 	for _, spec := range specs {
 		path, err := resolveProgramInDir(spec.Path, dir)
 		entry := ConfiguredEngine{Name: spec.Name, Path: spec.Path, Group: "custom:" + spec.Name}
@@ -120,6 +120,13 @@ func scanEngineInventory(ctx context.Context, dir string, specs []EngineSpec) En
 			entry.Group = group
 		}
 		entry.ResolvedPath = canonicalProgram(path)
+		// A configured program that is gone stays in Configured for its saved
+		// selection, but only programs that exist are offered as candidates.
+		if existingProgram(entry.ResolvedPath) == "" {
+			entry.Message = "Not installed"
+			out.Configured = append(out.Configured, entry)
+			continue
+		}
 		_, hint := inventoryIdentity(path)
 		args := append([]string{}, spec.Args...)
 		hasThreads := false

@@ -240,6 +240,9 @@ func (e *Engine) Update(s EngineSpec) {
 		e.stopLocked("settings changed; starts on the next request")
 	}
 }
+func (e *Engine) found() bool {
+	return e.Status().State == "ready" || programFound(e.Spec().Path, exeDir())
+}
 func (e *Engine) ensure(ctx context.Context) (*engineProcess, *Diagnostic) {
 	select {
 	case <-ctx.Done():

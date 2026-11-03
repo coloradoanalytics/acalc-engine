@@ -81,12 +81,24 @@ func TestInventoryRescanVersionsCustomAndMissing(t *testing.T) {
 	if !got.Configured[0].Available || got.Configured[1].Available || got.Configured[1].Message == "" {
 		t.Fatalf("custom args/missing: %+v", got.Configured)
 	}
+	for _, group := range got.Groups {
+		if group.ID == "custom:missing" {
+			t.Fatalf("engine that is not installed offered as a candidate: %+v", got.Groups)
+		}
+	}
 	if err := os.Remove(second); err != nil {
 		t.Fatal(err)
 	}
 	got = scanEngineInventory(ctx, dir, []EngineSpec{{Name: "iso", Path: second}})
 	if got.Configured[0].Available || got.Configured[0].ResolvedPath != second {
 		t.Fatal("removed selection lost", got)
+	}
+	for _, group := range got.Groups {
+		for _, c := range group.Candidates {
+			if c.Path == second {
+				t.Fatal("removed selection offered as a candidate", got)
+			}
+		}
 	}
 }
 

@@ -22,6 +22,11 @@ func (a *App) adminPost(w http.ResponseWriter, r *http.Request) {
 		}
 		adminJSON(w, http.StatusOK, inventory)
 		return
+	case path == "/engines/check":
+		// Starts enabled engines so one that cannot load reports its failure.
+		a.warmEngineList(r.Context(), a.FoundEngines())
+		adminJSON(w, http.StatusOK, object{})
+		return
 	case path == "/engines/select":
 		to = "/engines"
 		err = a.selectEngine(strings.TrimSpace(f.Get("name")), f.Get("path"), f.Get("enabled") == "on")

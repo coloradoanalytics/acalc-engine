@@ -190,7 +190,7 @@ func (a *App) Admin() http.Handler {
 func (a *App) uiState() object {
 	engines := []object{}
 	for _, e := range a.Engines() {
-		engines = append(engines, object{"spec": e.Spec(), "status": e.Status(), "log": e.Log()})
+		engines = append(engines, object{"spec": e.Spec(), "status": e.Status(), "log": e.Log(), "found": e.found()})
 	}
 	jobs := []object{}
 	active := 0

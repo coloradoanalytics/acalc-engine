@@ -95,7 +95,10 @@ The **Engines** page scans installed engines when opened. Use **Refresh** after
 adding another archive. Every discovered version appears under its engine type,
 with its own toggle. Enabling one version disables the previously enabled
 version of that type and interrupts its active calculations. ISO and room may
-each have an enabled version. Unavailable versions remain visible.
+each have an enabled version. An engine file that is found but does not load is
+shown with its reason. An engine type that is not installed is not an error: only
+engines that were found are shown on the Overview and Engines pages and in
+`GET /v1/engines`. If none are found, those pages say "No engines detected."
 
 Detection includes prereleases and retains existing configured selections.
 Duplicate real paths are combined; Community excludes Pro executables. Scans use

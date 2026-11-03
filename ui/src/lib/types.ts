@@ -7,6 +7,7 @@ export interface EngineSpec {
 }
 export interface Engine {
   spec: EngineSpec;
+  found: boolean;
   status: {
     State: string;
     Message: string;

@@ -66,6 +66,20 @@ func resolveProgramInDir(path, dir string) (string, error) {
 	return path, nil
 }
 
+// programFound reports whether a configured engine's program exists. A resolution
+// error means executables were seen but none could be chosen, so that still counts.
+func programFound(path, dir string) bool {
+	program, err := resolveProgramInDir(path, dir)
+	if err != nil {
+		return true
+	}
+	if !filepath.IsAbs(program) {
+		_, err = exec.LookPath(program)
+		return err == nil
+	}
+	return existingProgram(program) != ""
+}
+
 // installedProgramPaths bounds implicit discovery to a small installation tree.
 // Only engines/ uses depth two, covering an archive root plus Windows Extract All's
 // outer folder. Explicit configured paths remain free to use other locations.

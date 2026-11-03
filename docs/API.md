@@ -58,7 +58,8 @@ Health returns cached state and never starts an engine.
 
 `GET /v1/engines` attempts to warm enabled engines concurrently (at most four
 startups at once, with a shared five-second/request deadline). Disabled engines
-remain listed and are never started. A slow or failed engine does not prevent
+remain listed and are never started. A configured engine whose program is not
+installed is omitted; this is not an error. A slow or failed engine does not prevent
 other engines from being listed. States are `stopped`, `starting`, `ready`,
 `failed` and `disabled`; `message` provides a readable diagnostic.
 

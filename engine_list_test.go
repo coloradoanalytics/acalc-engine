@@ -45,11 +45,14 @@ func TestInstalledEngineVersionsAndReadiness(t *testing.T) {
 			t.Fatal("capabilities are not those of the selected engine")
 		}
 	}
-	for index, state := range map[int]string{2: "failed", 3: "disabled"} {
-		e := obj(entries[index])
-		if e["state"] != state || e["version"] != nil || e["method"] != nil || e["title"] != nil {
-			t.Fatalf("unready engine identity must be unknown: %+v", e)
-		}
+	if len(entries) != 3 {
+		t.Fatalf("engine that is not installed must not be listed: %+v", entries)
+	}
+	if e := obj(entries[2]); e["name"] != "disabled" || e["state"] != "disabled" || e["version"] != nil || e["method"] != nil || e["title"] != nil {
+		t.Fatalf("unready engine identity must be unknown: %+v", e)
+	}
+	if a.Engine("missing").Status().State == "failed" {
+		t.Fatal("an engine that is not installed must not be treated as failed")
 	}
 	if a.Engine("disabled").Status().Starts != 0 {
 		t.Fatal("listing started a disabled engine")
@@ -59,7 +62,11 @@ func TestInstalledEngineVersionsAndReadiness(t *testing.T) {
 		t.Fatal("explicit capabilities changed")
 	}
 	spec := a.Engine("second").Spec()
-	spec.Path, spec.Args = missing, nil
+	broken := filepath.Join(t.TempDir(), "broken-engine")
+	if err := os.WriteFile(broken, []byte("not a program"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	spec.Path, spec.Args = broken, nil
 	a.Engine("second").Update(spec)
 	_, result = get(t, server, "/v1/engines")
 	failed := obj(result["engines"].([]any)[1])
