@@ -47,7 +47,6 @@ writeFileSync(
         threads: 2
       }
     ],
-    default_engine: 'mock'
   })
 );
 writeFileSync(join(dir, 'acalc-engine.toml'), '');

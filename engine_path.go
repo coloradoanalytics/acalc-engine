@@ -135,7 +135,7 @@ func installedProgramPaths(dir string, depth int) ([]string, error) {
 }
 
 func chooseProgram(paths []string, exact string, auto bool, dir string) (string, error) {
-	exacts, versions := []string{}, []string{}
+	exacts, aliases, versions := []string{}, []string{}, []string{}
 	family, _ := inventoryIdentity(platformProgramName(exact))
 	for _, path := range paths {
 		name := filepath.Base(path)
@@ -150,6 +150,9 @@ func chooseProgram(paths []string, exact string, auto bool, dir string) (string,
 			exacts = append(exacts, path)
 		}
 		group, version := inventoryIdentity(path)
+		if auto && group == family && version == "" && name != requested {
+			aliases = append(aliases, path)
+		}
 		if auto && group == family && stableVersion.MatchString(version) {
 			versions = append(versions, path)
 		}
@@ -159,6 +162,12 @@ func chooseProgram(paths []string, exact string, auto bool, dir string) (string,
 	}
 	if len(exacts) > 1 {
 		return "", fmt.Errorf("multiple matching engine executables in %s; configure an explicit engine path", dir)
+	}
+	if len(aliases) == 1 {
+		return aliases[0], nil
+	}
+	if len(aliases) > 1 {
+		return "", fmt.Errorf("multiple matching engine aliases in %s; configure an explicit engine path", dir)
 	}
 	if len(versions) == 1 {
 		return versions[0], nil

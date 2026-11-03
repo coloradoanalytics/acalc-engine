@@ -4,8 +4,7 @@ The HTTP/JSON API that acalc-engine serves to Acalc clients. It is the same
 for every engine: what a request document contains and what a result means
 is defined by the engine's own API documentation. This document covers the
 transport: routes, jobs, events, results, artifacts and errors. It
-continues the transport of the single-engine service's contract revision 1.1,
-so clients written for that service keep working against the default engine.
+uses named engine routes so clients choose the calculation type explicitly.
 
 ## Address and conventions
 
@@ -28,28 +27,26 @@ Default base URL: `http://127.0.0.1:8343`, set with `[api]` in
 | `GET /v1/engines` | `200` JSON | The configured engines, their state, identity and links. |
 | `GET /v1/engines/{engine}/capabilities` | `200` JSON | An engine's capability document, with this service's `transport`. |
 | `POST /v1/engines/{engine}/calculations` | `202` snapshot | Submit a calculation to an engine. |
-| `GET /v1/capabilities` | `200` JSON | The default engine's capabilities. |
-| `POST /v1/calculations` | `202` snapshot | Submit to the default engine. |
+| `GET /v1/capabilities` | `400 engine_required` | Choose a named engine route. |
+| `POST /v1/calculations` | `400 engine_required` | Choose a named engine route. |
 | `GET /v1/calculations/{id}` | `200` snapshot | Poll state and progress. |
 | `GET /v1/calculations/{id}/events` | `200` SSE | Periodic snapshots and the terminal state. |
 | `GET /v1/calculations/{id}/results` | `200` result | The result of a completed calculation. |
 | `GET /v1/calculations/{id}/artifacts/{name}` | `200` file | One artifact of a completed calculation, such as an area raster. |
 | `DELETE /v1/calculations/{id}` | `200` snapshot | Cancel unfinished work. |
 
-The saved default engine serves the unprefixed routes for older clients. On a
-fresh installation ISO is preferred when installed; a room-only installation
-uses room. Existing saved defaults remain unchanged. New clients select a
-compatible engine explicitly and follow its per-engine capability and calculation
-links; the service never chooses an engine by inspecting a calculation payload.
-This edition has no farm routes.
+Clients discover engines through `/v1/engines`, inspect each entry's capabilities,
+and submit through that entry's calculation link. ISO and room requests are
+separate; the service never infers an engine from a calculation payload. This
+edition has no farm routes.
 
 `GET /healthz`:
 
 ```json
 {"status":"ok","service":"acalc-engine","version":"0.1.3","key_required":false,
- "role":"calculation","accepts_farm_work":false,"default_engine":"iso",
- "engines":[{"name":"iso","state":"ready","version":"0.1.0"}],
- "method":"ISO 9613-2:2024","atmosphere":"ISO 9613-1:1993"}
+ "role":"calculation","accepts_farm_work":false,
+ "engines":[{"name":"iso","state":"ready","version":"0.1.0"}]
+}
 ```
 
 `role` is always `calculation`; `key_required` and `accepts_farm_work` are always false.
@@ -65,20 +62,18 @@ remain listed and are never started. A slow or failed engine does not prevent
 other engines from being listed. States are `stopped`, `starting`, `ready`,
 `failed` and `disabled`; `message` provides a readable diagnostic.
 
-Each entry contains `name` (the configured key), `default`, `enabled`, `state`,
+Each entry contains `name` (the configured key), `enabled`, `state`,
 `message`, `engine`, `title`, `version`, `method`, `atmosphere`, `build_revision`,
 `workers`, and `links.capabilities` / `links.calculations`. Identity/method fields
-come from that entry's own ready handshake, never from the default engine or
-service; unavailable fields are null. Follow the per-engine capability link for
+come from that entry's own ready handshake, never from the service; unavailable fields are null. Follow the per-engine capability link for
 its complete supported calculation profile, including `implementation.version`.
-Links remain origin-relative. The unprefixed capability/submission routes still
-use the configured default engine for older clients.
+Links remain origin-relative.
 
 Multiple calculation families may be listed together, such as `engine-iso` and
 `engine-room`. Fetch each selected entry's complete capability document to check
 supported calculations, geometry and bands. A room engine need not expose ISO's
 atmospheric-absorption fields or ISO result schema. An unavailable or disabled
-selected engine fails explicitly; it never falls back to the default engine.
+selected engine fails explicitly; it never falls back to another engine.
 
 ## Submitting
 

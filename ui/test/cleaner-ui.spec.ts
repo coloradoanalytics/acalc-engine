@@ -6,10 +6,9 @@ test('switches preserve authoritative state through keyboard, pending and failed
   page
 }) => {
   await page.goto('/engines');
-  const row = page.getByRole('article', { name: 'mock', exact: true });
+  const row = page.getByRole('article', { name: /Custom · mock/ });
   const toggle = row.getByRole('switch', {
-    name: 'Enable engine mock',
-    exact: true
+    name: /Enable Custom · mock/
   });
   await expect(toggle).toBeEnabled();
   await expect(toggle).toBeChecked();
@@ -74,7 +73,7 @@ test('disconnected state disables controls with a visible diagnosis', async ({
     page.getByText('Connection lost. Reconnecting…', { exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('switch', { name: 'Enable engine mock', exact: true })
+    page.getByRole('switch', { name: /Enable Custom · mock/ })
   ).toBeDisabled();
 });
 

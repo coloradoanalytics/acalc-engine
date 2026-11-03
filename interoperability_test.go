@@ -84,9 +84,14 @@ func TestExternalEngineOpaqueRoundTrip(t *testing.T) {
 	}
 	threads := 2
 	spec := EngineSpec{Name: "external", Path: path, Threads: &threads, Enabled: true}
-	change := func(s *Settings) { s.Engines = []EngineSpec{spec}; s.DefaultEngine = "external" }
+	// Keep real-provider checks disposable and bounded; this does not impose
+	// output limits on the transport or provide durable retention.
+	change := func(s *Settings) {
+		s.Engines = []EngineSpec{spec}
+		s.Limits = Limits{MaxActiveJobs: 1, MaxRetainedJobs: 2, MaxRequestBytes: 1 << 20}
+	}
 	_, server := testApp(t, change)
-	status, _, b := request(t, server, "POST", "/v1/calculations", body, map[string]string{"Content-Type": "application/json"})
+	status, _, b := request(t, server, "POST", "/v1/engines/external/calculations", body, map[string]string{"Content-Type": "application/json"})
 	if status != 202 {
 		t.Fatalf("submit: %d %s", status, b)
 	}

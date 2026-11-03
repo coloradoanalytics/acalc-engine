@@ -46,9 +46,9 @@ func (a *App) API() http.Handler {
 	client := func(pattern string, h http.HandlerFunc) { m.HandleFunc(pattern, a.authorize(h)) }
 	m.HandleFunc("GET /healthz", a.health)
 	client("GET /v1/engines", a.engineList)
-	client("GET /v1/capabilities", a.capabilities)
+	client("GET /v1/capabilities", engineRequired)
 	client("GET /v1/engines/{engine}/capabilities", a.capabilities)
-	client("POST /v1/calculations", a.create)
+	client("POST /v1/calculations", engineRequired)
 	client("POST /v1/engines/{engine}/calculations", a.create)
 	client("GET /v1/calculations/{id}", a.jobStatus)
 	client("DELETE /v1/calculations/{id}", a.cancelJob)
@@ -71,32 +71,23 @@ func (a *App) health(w http.ResponseWriter, r *http.Request) {
 		errorResponse(w, 503, diag("shutting_down", "Service is shutting down."))
 		return
 	}
-	s := a.Settings.Get()
 	engines := []object{}
 	for _, e := range a.Engines() {
 		st := e.Status()
 		engines = append(engines, object{"name": e.Name, "state": st.State, "version": st.Hello["version"]})
 	}
-	body := object{"status": "ok", "service": "acalc-engine", "version": Version, "key_required": false, "role": "calculation", "accepts_farm_work": false, "edition": "community", "default_engine": s.DefaultEngine, "engines": engines}
-	if e := a.Engine(s.DefaultEngine); e != nil {
-		h := e.Status().Hello
-		for _, key := range []string{"method", "atmosphere"} {
-			if v, ok := h[key]; ok {
-				body[key] = v
-			}
-		}
-	}
+	body := object{"status": "ok", "service": "acalc-engine", "version": Version, "key_required": false, "role": "calculation", "accepts_farm_work": false, "edition": "community", "engines": engines}
+
 	jsonResponse(w, 200, body)
 }
 func (a *App) engineList(w http.ResponseWriter, r *http.Request) {
 	list := []object{}
-	def := a.Settings.Get().DefaultEngine
 	engines := a.Engines()
 	a.warmEngineList(r.Context(), engines)
 	for _, e := range engines {
 		s := e.Status()
 		h := s.Hello
-		list = append(list, object{"name": e.Name, "default": e.Name == def, "enabled": e.Spec().Enabled, "state": s.State, "message": s.Message, "engine": h["engine"], "title": h["title"], "method": h["method"], "atmosphere": h["atmosphere"], "version": h["version"], "build_revision": h["build_revision"], "workers": h["workers"], "links": object{"capabilities": "/v1/engines/" + e.Name + "/capabilities", "calculations": "/v1/engines/" + e.Name + "/calculations"}})
+		list = append(list, object{"name": e.Name, "enabled": e.Spec().Enabled, "state": s.State, "message": s.Message, "engine": h["engine"], "title": h["title"], "method": h["method"], "atmosphere": h["atmosphere"], "version": h["version"], "build_revision": h["build_revision"], "workers": h["workers"], "links": object{"capabilities": "/v1/engines/" + e.Name + "/capabilities", "calculations": "/v1/engines/" + e.Name + "/calculations"}})
 	}
 	jsonResponse(w, 200, object{"engines": list})
 }
@@ -129,9 +120,12 @@ func (a *App) warmEngineList(ctx context.Context, engines []*Engine) {
 func (a *App) requestEngine(r *http.Request) *Engine {
 	name := r.PathValue("engine")
 	if name == "" {
-		name = a.Settings.Get().DefaultEngine
+		return nil
 	}
 	return a.Engine(name)
+}
+func engineRequired(w http.ResponseWriter, r *http.Request) {
+	errorResponse(w, 400, diag("engine_required", "Choose an engine from /v1/engines and use its named route."))
 }
 func unknownEngine(w http.ResponseWriter) {
 	errorResponse(w, 404, diag("not_found", "No such engine is configured."))

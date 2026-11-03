@@ -240,7 +240,6 @@ func TestEmptySettingsDiscoverOnRestartAndPreserveSelections(t *testing.T) {
 	n := 2
 	if err := second.Update(func(s *Settings) error {
 		s.Engines[0].Name = "saved"
-		s.DefaultEngine = "saved"
 		s.Engines[0].Enabled = false
 		s.Engines[0].Args = []string{"--saved-arg"}
 		s.Engines[0].Threads = &n

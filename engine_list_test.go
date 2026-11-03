@@ -20,7 +20,6 @@ func TestInstalledEngineVersionsAndReadiness(t *testing.T) {
 		disabled := mockSpec("--engine-version", "50.0.0")
 		disabled.Name, disabled.Enabled = "disabled", false
 		s.Engines = []EngineSpec{first, second, {Name: "missing", Path: missing, Enabled: true}, disabled}
-		s.DefaultEngine = "first"
 	})
 	_, health := get(t, server, "/healthz")
 	for _, value := range health["engines"].([]any) {
@@ -55,9 +54,9 @@ func TestInstalledEngineVersionsAndReadiness(t *testing.T) {
 	if a.Engine("disabled").Status().Starts != 0 {
 		t.Fatal("listing started a disabled engine")
 	}
-	_, defaultCaps := get(t, server, "/v1/capabilities")
-	if obj(defaultCaps["implementation"])["version"] != "1.2.3" {
-		t.Fatal("default capabilities compatibility changed")
+	_, firstCaps := get(t, server, "/v1/engines/first/capabilities")
+	if obj(firstCaps["implementation"])["version"] != "1.2.3" {
+		t.Fatal("explicit capabilities changed")
 	}
 	spec := a.Engine("second").Spec()
 	spec.Path, spec.Args = missing, nil
@@ -79,7 +78,7 @@ func TestEngineListingHonorsDeadline(t *testing.T) {
 		slow.Name = "slow"
 		fast := mockSpec("--engine-version", "3.2.1")
 		fast.Name = "fast"
-		s.Engines, s.DefaultEngine = []EngineSpec{slow, fast}, "fast"
+		s.Engines = []EngineSpec{slow, fast}
 	})
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()

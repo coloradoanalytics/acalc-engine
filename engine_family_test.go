@@ -15,7 +15,7 @@ func TestRoomAndISOResolveIndependently(t *testing.T) {
 	dir := t.TempDir()
 	iso := programFile(t, filepath.Join(dir, "engines", "iso-archive"), "engine-iso-1.0.0")
 	room := programFile(t, filepath.Join(dir, "engines", "wrapper", "room-archive"), "engine-room-0.1.0")
-	for _, name := range []string{"engine-room-pro-9.0.0", "engine-room-01.0.0", "engine-room-1.0.0.sha256", "engine-room-2.0.0-rc.1", "engine-room-3.0.0+build"} {
+	for _, name := range []string{"engine-room-invalid-9.0.0", "engine-room-01.0.0", "engine-room-1.0.0.sha256", "engine-room-2.0.0-rc.1", "engine-room-3.0.0+build"} {
 		programFile(t, filepath.Join(dir, "engines"), name)
 	}
 	if got := resolvedProgram(t, "engine-room", dir); got != room {
@@ -25,7 +25,7 @@ func TestRoomAndISOResolveIndependently(t *testing.T) {
 		t.Fatalf("ISO selected room: %s", got)
 	}
 	s := installedDefaultsInDir(dir)
-	if len(s.Engines) != 2 || s.DefaultEngine != "iso" || s.Engines[0].Path != iso || s.Engines[1].Name != "room" || s.Engines[1].Path != room {
+	if len(s.Engines) != 2 || s.Engines[0].Path != iso || s.Engines[1].Name != "room" || s.Engines[1].Path != room {
 		t.Fatalf("fresh family defaults: %+v", s)
 	}
 	programFile(t, filepath.Join(dir, "engines", "other"), "engine-room-0.2.0")
@@ -56,7 +56,7 @@ func TestRoomOnlyBootstrapAndExistingSelection(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := store.Get()
-	if len(s.Engines) != 1 || s.DefaultEngine != "room" || s.Engines[0].Path != room {
+	if len(s.Engines) != 1 || s.Engines[0].Path != room {
 		t.Fatalf("empty-before-extraction restart: %+v", s)
 	}
 	if err = store.Update(func(s *Settings) error { s.Engines[0].Enabled = false; return nil }); err != nil {

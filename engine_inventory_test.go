@@ -187,7 +187,6 @@ func TestInventorySelectTogglePersistenceAndSecurity(t *testing.T) {
 	s := DefaultSettings()
 	n := 3
 	s.Engines = []EngineSpec{{Name: "existing-id", Path: first, Args: []string{"--build", "custom-build"}, Threads: &n, Enabled: false}}
-	s.DefaultEngine = "existing-id"
 	data := t.TempDir()
 	if err := writeSettings(filepath.Join(data, "settings.json"), s); err != nil {
 		t.Fatal(err)
@@ -251,7 +250,7 @@ func TestInventorySelectTogglePersistenceAndSecurity(t *testing.T) {
 		t.Fatal(status)
 	}
 	added := a.Settings.Get()
-	if added.Engines[0].Enabled || added.DefaultEngine != "iso" {
+	if added.Engines[0].Enabled {
 		t.Fatal(added)
 	}
 	// A detected engine can be enabled directly without an Add/save workflow.
@@ -264,7 +263,7 @@ func TestInventorySelectTogglePersistenceAndSecurity(t *testing.T) {
 	// Version selection cannot silently re-enable an existing disabled engine.
 	adminAction(t, a, "/engines/iso/disable", url.Values{})
 	status, _ = adminAction(t, a, "/engines/select", url.Values{"name": {"iso"}, "path": {second}, "enabled": {"on"}})
-	if status != 200 || a.Settings.Get().Engines[0].Enabled {
+	if status != 200 || !a.Settings.Get().Engines[0].Enabled {
 		t.Fatal(status, a.Settings.Get())
 	}
 

@@ -67,7 +67,6 @@ func testApp(t *testing.T, change func(*Settings)) (*App, *httptest.Server) {
 	t.Helper()
 	s := DefaultSettings()
 	s.Engines = []EngineSpec{mockSpec()}
-	s.DefaultEngine = "mock"
 	if change != nil {
 		change(&s)
 	}
@@ -116,7 +115,7 @@ func get(t *testing.T, s *httptest.Server, path string) (int, object) {
 func submit(t *testing.T, s *httptest.Server, v any) (int, object) {
 	t.Helper()
 	b, _ := json.Marshal(v)
-	status, _, out := request(t, s, "POST", "/v1/calculations", b, map[string]string{"Content-Type": "application/json"})
+	status, _, out := request(t, s, "POST", "/v1/engines/mock/calculations", b, map[string]string{"Content-Type": "application/json"})
 	return status, decode(t, out)
 }
 func values(n int) object {
@@ -197,12 +196,12 @@ func TestCalculationLifecycle(t *testing.T) {
 	if string(marshal(done)) != string(marshal(decode(t, b))) {
 		t.Fatal("completed cancellation changed snapshot")
 	}
-	_, caps := get(t, s, "/v1/capabilities")
+	_, caps := get(t, s, "/v1/engines/mock/capabilities")
 	if obj(caps["transport"])["service"] != "acalc-engine" {
 		t.Fatal(caps)
 	}
 	_, health := get(t, s, "/healthz")
-	if health["method"] != "sums" || health["key_required"] != false || health["role"] != "calculation" {
+	if health["key_required"] != false || health["role"] != "calculation" {
 		t.Fatal(health)
 	}
 	_, list := get(t, s, "/v1/engines")
@@ -218,7 +217,7 @@ func TestInvalidSubmissions(t *testing.T) {
 		path, body, media string
 		status            int
 		code              string
-	}{{"/v1/calculations", "{nope", "application/json", 400, "invalid_json"}, {"/v1/calculations", `{"x":1}`, "application/json", 422, "invalid_input"}, {"/v1/calculations", "{}", "text/plain", 415, "content_type"}, {"/v1/calculations", strings.Repeat(" ", 201), "application/json", 413, "request_too_large"}, {"/v1/engines/none/calculations", "{}", "application/json", 404, "not_found"}}
+	}{{"/v1/engines/mock/calculations", "{nope", "application/json", 400, "invalid_json"}, {"/v1/engines/mock/calculations", `{"x":1}`, "application/json", 422, "invalid_input"}, {"/v1/engines/mock/calculations", "{}", "text/plain", 415, "content_type"}, {"/v1/engines/mock/calculations", strings.Repeat(" ", 201), "application/json", 413, "request_too_large"}, {"/v1/engines/none/calculations", "{}", "application/json", 404, "not_found"}}
 	for _, c := range cases {
 		status, _, b := request(t, s, "POST", c.path, []byte(c.body), map[string]string{"Content-Type": c.media})
 		if status != c.status || obj(decode(t, b)["error"])["code"] != c.code {
@@ -274,7 +273,7 @@ func TestCancellationAndCapacity(t *testing.T) {
 	if status != 202 {
 		t.Fatal(accepted)
 	}
-	status, h, _ := request(t, s, "POST", "/v1/calculations", marshal(slow), map[string]string{"Content-Type": "application/json"})
+	status, h, _ := request(t, s, "POST", "/v1/engines/mock/calculations", marshal(slow), map[string]string{"Content-Type": "application/json"})
 	if status != 503 || h.Get("Retry-After") != "1" {
 		t.Fatal(status, h)
 	}

@@ -92,19 +92,16 @@ shadow a new versioned file. The displayed version comes from the running
 engine's handshake, not its filename or the service version.
 
 The **Engines** page scans installed engines when opened. Use **Refresh** after
-adding another archive to `engines/`. Each row has an enable switch followed by
-the engine name and version. If several versions are installed, choose one in the
-dropdown; the selection is saved immediately. A single version is shown as text.
-Switching an enabled engine's version interrupts its active calculations.
-Disabled engines stay disabled after a version change or restart; unavailable
-selected executables remain identified until replaced.
+adding another archive. Every discovered version appears under its engine type,
+with its own toggle. Enabling one version disables the previously enabled
+version of that type and interrupts its active calculations. ISO and room may
+each have an enabled version. Unavailable versions remain visible.
 
 Detection includes prereleases and retains existing configured selections.
 Duplicate real paths are combined; Community excludes Pro executables. Scans use
 separate hello probes (four at a time, two seconds each, five seconds total,
 up to 64 candidates). Filename versions remain hints until the engine reports its
-actual version. There is no custom engine entry form or editable default/limits
-page. Clients submit calculations to their chosen engine's API route.
+actual version. There is no custom engine entry form or editable limits page. Clients submit calculations to their chosen engine's API route.
 
 ### Room engine
 
@@ -122,6 +119,23 @@ geometry, bands, units, method, version and result interpretation; the service
 passes its JSON and artifacts through unchanged. Room calculations run as local
 jobs with the same progress, cancellation and error routes as ISO. Community
 does not distribute jobs to farm nodes.
+
+### Room Pro engine
+
+The canonical Room Pro executable is `engine-room-pro` / `engine-room-pro-X.Y.Z`
+(with `.exe` on Windows). Fresh installations use the service name `room-pro`.
+Legacy `engine-room-fdtd` executables and versioned names remain supported in
+that same Pro selection group; enabling a version disables other versions in
+this group while ISO and geometric Room remain independent. An exact requested
+alias takes precedence, then its compatibility alias, then a unique stable
+version. Ambiguous installations require an explicit selection.
+
+Existing configured names, paths and client HTTP links, including `room-fdtd`,
+are preserved. Read each entry's actual engine identity and capability links;
+filename recognition does not change an old engine's reported identity or saved
+results. The compatible `acalc.room-fdtd.*` wire schemas and `hybrid-fdtd-rays`
+method keep their existing names. Room Pro remains a local monolithic engine;
+its Pro branding does not imply farm subdivision or a new retention guarantee.
 
 Maintainers can rebuild both downloadable archives with `make package`
 (also requires Python 3). See [release instructions](docs/RELEASING.md).

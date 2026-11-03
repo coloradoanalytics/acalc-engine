@@ -35,13 +35,12 @@ type Limits struct {
 	MaxRequestBytes int64 `json:"max_request_bytes"`
 }
 type Settings struct {
-	Engines       []EngineSpec `json:"engines"`
-	DefaultEngine string       `json:"default_engine"`
-	Limits        Limits       `json:"limits"`
+	Engines []EngineSpec `json:"engines"`
+	Limits  Limits       `json:"limits"`
 }
 
 func DefaultSettings() Settings {
-	return Settings{Engines: []EngineSpec{{Name: "iso", Path: "engine-iso", Args: []string{}, Enabled: true}}, DefaultEngine: "iso", Limits: Limits{16, 128, 32 << 20}}
+	return Settings{Engines: []EngineSpec{{Name: "iso", Path: "engine-iso", Args: []string{}, Enabled: true}}, Limits: Limits{16, 128, 32 << 20}}
 }
 
 // First-run discovery includes supported engine executables installed in an
@@ -54,7 +53,7 @@ func installedDefaults() Settings {
 
 func installedDefaultsInDir(dir string) Settings {
 	s := DefaultSettings()
-	s.Engines, s.DefaultEngine = []EngineSpec{}, ""
+	s.Engines = []EngineSpec{}
 	for _, family := range engineFamilies {
 		program, err := resolveProgramInDir(family.ID, dir)
 		if err == nil {
@@ -73,9 +72,6 @@ func installedDefaultsInDir(dir string) Settings {
 			// Keep an alias entry for an ambiguous installation, so it remains
 			// visible and can be resolved in the installed-engine selector.
 			program = family.ID
-		}
-		if len(s.Engines) == 0 {
-			s.DefaultEngine = family.Name
 		}
 		// Pin each family independently. Another installed family or version
 		// never replaces an existing explicit selection or legacy default.
@@ -103,8 +99,39 @@ func validName(s string) bool {
 	}
 	return true
 }
+
+// engineType groups versions that perform the same calculation. Unknown custom
+// executables remain independent until their protocol identity is known.
+func engineType(spec EngineSpec) string {
+	if group, _ := inventoryIdentity(spec.Path); group != "" {
+		return group
+	}
+	return "custom:" + spec.Name
+}
+
+// Older settings could enable several versions of the same calculation type.
+// Keep the first selection active and preserve the others as disabled choices.
+func normalizeEnabledVersions(s *Settings) bool {
+	seen := map[string]bool{}
+	changed := false
+	for i := range s.Engines {
+		if !s.Engines[i].Enabled {
+			continue
+		}
+		group := engineType(s.Engines[i])
+		if seen[group] {
+			s.Engines[i].Enabled = false
+			changed = true
+		} else {
+			seen[group] = true
+		}
+	}
+	return changed
+}
+
 func (s Settings) Check() error {
 	names := map[string]bool{}
+	enabledTypes := map[string]bool{}
 	for _, e := range s.Engines {
 		if !validName(e.Name) {
 			return fmt.Errorf("engine name %q: use 1–32 lowercase letters, digits, '-' or '_'", e.Name)
@@ -113,6 +140,13 @@ func (s Settings) Check() error {
 			return fmt.Errorf("engine name %q is used twice", e.Name)
 		}
 		names[e.Name] = true
+		if e.Enabled {
+			group := engineType(e)
+			if enabledTypes[group] {
+				return fmt.Errorf("only one %s engine version can be enabled", group)
+			}
+			enabledTypes[group] = true
+		}
 		if strings.TrimSpace(e.Path) == "" {
 			return fmt.Errorf("engine %q has no program path", e.Name)
 		}
@@ -120,9 +154,7 @@ func (s Settings) Check() error {
 			return fmt.Errorf("threads must be positive, or empty for every processor")
 		}
 	}
-	if len(s.Engines) > 0 && s.engine(s.DefaultEngine) == nil {
-		return fmt.Errorf("the default engine %q is not configured", s.DefaultEngine)
-	}
+
 	if s.Limits.MaxActiveJobs <= 0 || s.Limits.MaxRetainedJobs <= 0 || s.Limits.MaxRequestBytes <= 0 {
 		return fmt.Errorf("job limits must be positive")
 	}
@@ -146,6 +178,7 @@ func openStoreInDir(dir, programDir string) (*Store, error) {
 	path := filepath.Join(dir, "settings.json")
 	s := DefaultSettings()
 	b, err := os.ReadFile(path)
+	legacyDefault := err == nil && strings.Contains(string(b), `"default_engine"`)
 	if err == nil {
 		var legacy struct {
 			APIKeys              []json.RawMessage `json:"api_keys"`
@@ -170,15 +203,25 @@ func openStoreInDir(dir, programDir string) (*Store, error) {
 	if err != nil {
 		return nil, err
 	}
+	if normalizeEnabledVersions(&s) {
+		if err := writeSettings(path, s); err != nil {
+			return nil, err
+		}
+	}
 	if err = s.Check(); err != nil {
 		return nil, err
+	}
+	if legacyDefault {
+		if err := writeSettings(path, s); err != nil {
+			return nil, err
+		}
 	}
 	// A service first started before a kernel was extracted saved an empty list.
 	// Bootstrap that list on restart, preserving limits and every explicit entry.
 	if len(s.Engines) == 0 {
 		discovered := installedDefaultsInDir(programDir)
 		if len(discovered.Engines) != 0 {
-			s.Engines, s.DefaultEngine = discovered.Engines, discovered.DefaultEngine
+			s.Engines = discovered.Engines
 			if err := writeSettings(path, s); err != nil {
 				return nil, err
 			}

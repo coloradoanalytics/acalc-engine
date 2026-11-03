@@ -46,6 +46,13 @@ func (a *App) adminPost(w http.ResponseWriter, r *http.Request) {
 				for i := range s.Engines {
 					if s.Engines[i].Name == name {
 						s.Engines[i].Enabled = action == "enable"
+						if action == "enable" {
+							for j := range s.Engines {
+								if j != i && engineType(s.Engines[j]) == engineType(s.Engines[i]) {
+									s.Engines[j].Enabled = false
+								}
+							}
+						}
 						return nil
 					}
 				}

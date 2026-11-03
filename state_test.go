@@ -58,7 +58,7 @@ func TestFirstRunDetectsInstalledEngine(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := store.Get()
-	if len(s.Engines) != 1 || s.DefaultEngine != "iso" {
+	if len(s.Engines) != 1 {
 		t.Fatal(s)
 	}
 }
@@ -71,7 +71,6 @@ func TestSettingsPersistence(t *testing.T) {
 	}
 	if err = s.Update(func(s *Settings) error {
 		s.Engines = append(s.Engines, DefaultSettings().Engines[0], DefaultSettings().Engines[0])
-		s.DefaultEngine = "iso"
 		return nil
 	}); err == nil {
 		t.Fatal("duplicate engine accepted")
@@ -85,7 +84,7 @@ func TestSettingsPersistence(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := reopened.Get()
-	if !v.Engines[0].Enabled || v.Limits.MaxRetainedJobs != 128 || v.DefaultEngine != "mock" {
+	if !v.Engines[0].Enabled || v.Limits.MaxRetainedJobs != 128 {
 		t.Fatal(v)
 	}
 

@@ -43,9 +43,9 @@ test('detected engine rows have a left toggle and plain version for one executab
   page
 }) => {
   await page.goto('/engines');
-  const row = page.getByRole('article', { name: 'mock', exact: true });
+  const row = page.getByRole('article', { name: /Custom · mock/ });
   await expect(
-    row.getByRole('switch', { name: 'Enable engine mock' })
+    row.getByRole('switch', { name: /Enable Custom · mock/ })
   ).toBeEnabled();
   await expect(row.getByText('0.1.0', { exact: true })).toBeVisible();
   await expect(row.getByRole('combobox')).toHaveCount(0);

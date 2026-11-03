@@ -304,13 +304,25 @@ func (a *App) selectEngine(name, path string, enableNew bool) error {
 		for i := range s.Engines {
 			if s.Engines[i].Name == name {
 				s.Engines[i].Path = path
+				if enableNew {
+					s.Engines[i].Enabled = true
+					for j := range s.Engines {
+						if j != i && engineType(s.Engines[j]) == engineType(s.Engines[i]) {
+							s.Engines[j].Enabled = false
+						}
+					}
+				}
 				return nil
 			}
 		}
-		if len(s.Engines) == 0 {
-			s.DefaultEngine = name
-		}
 		s.Engines = append(s.Engines, EngineSpec{Name: name, Path: path, Args: []string{}, Enabled: enableNew})
+		if enableNew {
+			for i := range s.Engines[:len(s.Engines)-1] {
+				if engineType(s.Engines[i]) == engineType(s.Engines[len(s.Engines)-1]) {
+					s.Engines[i].Enabled = false
+				}
+			}
+		}
 		return nil
 	})
 	if err == nil {
