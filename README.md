@@ -18,14 +18,14 @@ checksums, provenance and install instructions.
 
 | Computer | Acalc Engine service | ISO calculation engine |
 | --- | --- | --- |
-| Linux x86-64 | [acalc-engine-0.1.3-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.3/acalc-engine-0.1.3-linux-x86_64.tar.gz) | [engine-iso-0.1.0-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.0/engine-iso-0.1.0-linux-x86_64.tar.gz) |
-| Windows x86-64 | [acalc-engine-0.1.3-windows-x86_64.zip](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.3/acalc-engine-0.1.3-windows-x86_64.zip) | [engine-iso-0.1.0-windows-x86_64.zip](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.0/engine-iso-0.1.0-windows-x86_64.zip) |
+| Linux x86-64 | [acalc-engine-0.1.4-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-linux-x86_64.tar.gz) | [engine-iso-0.1.4-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.4/engine-iso-0.1.4-linux-x86_64.tar.gz) |
+| Windows x86-64 | [acalc-engine-0.1.4-windows-x86_64.zip](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-windows-x86_64.zip) | [engine-iso-0.1.4-windows-x86_64.zip](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.4/engine-iso-0.1.4-windows-x86_64.zip) |
 
 1. Extract the **service archive** into a writable folder.
 2. Extract the entire ISO engine archive **into the included `engines/` folder**.
    Keep its extracted folder, executable name and license file together. For example:
-   `engines/engine-iso-0.1.0-linux-x86_64/engine-iso-0.1.0` on Linux, or
-   `engines/engine-iso-0.1.0-windows-x86_64/engine-iso-0.1.0.exe` on Windows.
+   `engines/engine-iso-0.1.4-linux-x86_64/engine-iso-0.1.4` on Linux, or
+   `engines/engine-iso-0.1.4-windows-x86_64/engine-iso-0.1.4.exe` on Windows.
    Windows **Extract All** may add another folder; both layouts are supported.
 3. Start `acalc-engine.exe` on Windows, or run `./acalc-engine` from the service folder
    in a Linux terminal. The service also works when launched from another folder.
@@ -39,7 +39,7 @@ system's engine download. These builds target Intel/AMD 64-bit computers, not AR
 If a service is already using ports 8342/8343, stop it before starting this one
 or configure different ports. Download calculation results before stopping;
 jobs are kept in memory. Each service archive contains its executable,
-`LICENSES.txt` and an empty `engines/` directory. [Checksums, build provenance and install instructions](releases/0.1.3/README.md)
+`LICENSES.txt` and an empty `engines/` directory. [Checksums, build provenance and install instructions](releases/0.1.4/README.md)
 are beside the downloads in the release folder. Configuration is optional.
 
 > **Try the ISO examples:** [examples/iso17534-3](examples/iso17534-3/README.md)

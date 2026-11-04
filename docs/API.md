@@ -43,7 +43,7 @@ edition has no farm routes.
 `GET /healthz`:
 
 ```json
-{"status":"ok","service":"acalc-engine","version":"0.1.3","key_required":false,
+{"status":"ok","service":"acalc-engine","version":"0.1.4","key_required":false,
  "role":"calculation","accepts_farm_work":false,
  "engines":[{"name":"iso","state":"ready","version":"0.1.0"}]
 }

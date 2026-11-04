@@ -8,13 +8,13 @@ Install Plugins > Install from ZIP. Enable Acalc and open its panel.
 
 1. Download engine-iso for the same operating system from:
    https://github.com/coloradoanalytics/engine-iso/tree/main/releases
-   Linux x86-64: releases/0.1.0/engine-iso-0.1.0-linux-x86_64.tar.gz
-   Windows x86-64: releases/0.1.0/engine-iso-0.1.0-windows-x86_64.zip
+   Linux x86-64: releases/0.1.4/engine-iso-0.1.4-linux-x86_64.tar.gz
+   Windows x86-64: releases/0.1.4/engine-iso-0.1.4-windows-x86_64.zip
 
 2. Extract the entire engine archive into the service's included engines/ folder.
    Keep the archive root folder and license file. The layout should be:
-   Linux: engines/engine-iso-0.1.0-linux-x86_64/engine-iso-0.1.0
-   Windows: engines/engine-iso-0.1.0-windows-x86_64/engine-iso-0.1.0.exe
+   Linux: engines/engine-iso-0.1.4-linux-x86_64/engine-iso-0.1.4
+   Windows: engines/engine-iso-0.1.4-windows-x86_64/engine-iso-0.1.4.exe
    Windows Extract All's additional outer folder is supported too. No compiler,
    Git or Node.js is needed. Use the engine download for your operating system.
 
