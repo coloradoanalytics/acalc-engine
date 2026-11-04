@@ -23,12 +23,12 @@
     "linux": {
       "bytes": 7815328,
       "name": "acalc-engine",
-      "sha256": "0ad50e8d4589f064cc72d068fa431529c2f2bb639a74ba44d2f4482d5405da0d"
+      "sha256": "408bde25ea7abc5b5855ebcdd2cbddc73894e4f978902567a6fac1b40257e067"
     },
     "windows": {
       "bytes": 8047104,
       "name": "acalc-engine.exe",
-      "sha256": "ee7544c80a7901eac331850853addd63d2c3912b3e190b38da8ac56fb4db2178"
+      "sha256": "aa4ee9bd0f03ce7217720c82884ad67d09430f0c39027de824575ca50df9c60e"
     }
   },
   "build_environment": {
@@ -43,11 +43,11 @@
     "-mod=readonly",
     "-ldflags=-s -w"
   ],
-  "built_at_utc": "2026-11-04T00:08:55+00:00",
+  "built_at_utc": "2026-11-04T00:46:13+00:00",
   "edition": "community",
-  "licenses_sha256": "787b1a255123d74b43452be7415e27e21c7b1c608c372585d0201e7641e45e8f",
+  "licenses_sha256": "cc9a50802652b3f51aaac667556c6cf9364b55eebe5e8f17be0878f70016ff5f",
   "service": "acalc-engine",
-  "source_commit": "7c11cf599b651cc623d684784386838596b7eca8",
+  "source_commit": "abbc4ee8883334818e36c5b37d4c36a490740ac9",
   "source_input_sha256": {
     ".gitignore": "1cb40c4d8f154bbcf90dcf2aa223d136d357c162027072bb0c019f12e2f60748",
     "CONTRIBUTING.md": "0c3b9270eeda2d12a4a16c5c216ba5ac0053436510aba8a4d96ffd82f52631b4",
@@ -61,11 +61,11 @@
     "api.go": "2e25b47173cc256be037552736c01ed842177785843d1785ee1dc3dba19ad6bd",
     "api_test.go": "d8245589b9c78b6f4c11132dd8d4324e0ec8b7a178983132ba853b6764b59c90",
     "app.go": "5974a13f1c45fa87781f02d73e8e0e9994f629c01dd78ed3f15489dec57a7b2b",
-    "cmd/acalc-engine/main.go": "95ca81d1026bc65c5ffe352b9b5a8182dffa37ad10f5c4e15191b295cf773e2b",
+    "cmd/acalc-engine/main.go": "5605246d9f14a2a3cf93a9351387475b0ab1195d1058d2b20d77aaea1a05359c",
     "cmd/acalc-mock-engine/main.go": "55cf203c2bce72f3b6ab11a7bdef5394dffebf0da2b16bbaf383076d8f9bf081",
     "config.go": "00914693f494d93314be179b7d86d5125ba97639d0e472a6f29753bd64fa0cd0",
     "config/acalc-engine.toml": "14fd26c0d524b0b6c676e5a0961a4c39e36bc2642022ca0520a003319aa1a0e5",
-    "docs/API.md": "04d09b4b1e4d7e7caea90152d5fc0abbd35e7b5613487dfd89c2016d71453a89",
+    "docs/API.md": "7a6f78ef509735016f169aa7468636ec2d3747b387e7cbfedd2be10d8d3577fa",
     "docs/ENGINE_PROTOCOL.md": "6222ec9de561a3309f70cd0d6117090bbca0d1591bc82ec4e6b72b2e3fbe0b64",
     "docs/PACKAGE-RUN.txt": "469eb9a82b0d4fa1dbcabb7d4d30bea51a20311689b18e023233a8755e8b00ce",
     "docs/RELEASING.md": "911fd4bf8c26a2d70ea43c8b58e884d9fb90a78f8334aa716d36381a4c34610e",
@@ -74,7 +74,7 @@
     "engine_family_test.go": "3bd9975f5a6b034ddafefe50a8761bcacd68436766831afd03f118aa0a5efd76",
     "engine_inventory.go": "0720d0b57010107babbad49eb97dde2cb40c5fdc5fa64736bcbec039fea87175",
     "engine_inventory_test.go": "5e531a409e36487703f513896129f85108a16867b31f212965d6ab0ea23ebfdb",
-    "engine_list_test.go": "04e2aff6e247bccb6506db9979d35b457538fd619c5e2223be85d167f7cc898b",
+    "engine_list_test.go": "36f3a4b0cf3114f8c5fd71bb6ada2a0e5f74bf97b0d3278a6ad54a4558c47e63",
     "engine_path.go": "5dc1949402871753736e4ccefdb19a1bcbd28e0c534211d6bb39693d92e2d498",
     "engine_path_test.go": "86e7613cab754875d509f563d4da52d4e62973527e6a65158ad5991da7e6c53b",
     "engine_path_windows_test.go": "857263b19938efe3813efb96c9bfc67558799e488d35872b1051fde055c58d45",
@@ -185,7 +185,7 @@
     "util.go": "a421663b924f5b48778d279029bde8a09dd7619247aa7832793d020a2d3862e5"
   },
   "source_repository": "https://github.com/coloradoanalytics/acalc-engine",
-  "source_tree_sha256": "6fbc9ed4d6fd796f0ff2f83d94a9ae6019ef8e9a96efd5b0e65ad045d4f54fc9",
+  "source_tree_sha256": "dc075adbf05e6bc29771b0ba55869d38c9e5ee56e62dde2e5bec68ee25ebdfe1",
   "toolchains": {
     "go": "go version go1.27.2 linux/amd64",
     "node": "v24.22.0",
@@ -208,9 +208,9 @@
     "_app/immutable/nodes/0.DYna2GGD.js": "8e5456ac6c05f3f7e57445104bff2143c9d916f0dae5e52aec052d857f2d9d6a",
     "_app/immutable/nodes/1.CVa-wp4L.js": "7e322b0c04cc0cba4b20cbfdac3505e2f3536241a84f4cabd349d8752fe97800",
     "_app/immutable/nodes/2.TVGL8ONY.js": "58375f28172c42ad7752d1f8e22c2cfe2ce2c79decce4568cf31903f3314e9cf",
-    "_app/version.json": "3ba78ab5c53dc12e0f35a46459e2738aa900d95889bae2c4793e13026dedc7f5",
+    "_app/version.json": "39dba1e2cb38d2129142b159272c7a404cca88b08f3b99491b240c492d14e5c1",
     "favicon.svg": "e932c2dd850b480bacd0776de0edf92c6e69567cb4354d1f0e52902346b3d390",
-    "index.html": "9fa7fb89e665386fd4174814996dd4c7590770ba4d0cab3ec082ce9dadbd6e0c"
+    "index.html": "e3a3b1a68079410a5e3e4017f5d83508bdfea4c6218d84021841bb2bbe4535b0"
   },
   "version": "0.1.4"
 }
