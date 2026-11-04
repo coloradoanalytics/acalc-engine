@@ -13,7 +13,7 @@ via **Plugins → Manage and Install Plugins → Install from ZIP**. Enable **Ac
 and open **Plugins → Acalc → Acalc**. QGIS 3.34 or later in the 3.x series is required.
 
 Download **both files for your computer**. You do not need Git, Go, Rust or Node.js.
-The **[releases folder](releases/README.md)** lists current and previous versions,
+The **[releases folder](releases/README.md)** lists the current version,
 checksums, provenance and install instructions.
 
 | Computer | Acalc Engine service | ISO calculation engine |
