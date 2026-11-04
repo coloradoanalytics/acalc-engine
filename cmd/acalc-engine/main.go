@@ -52,7 +52,7 @@ func run() error {
 	log.Printf("acalc-engine %s: API on http://%s, admin pages on http://%s; data in %s", engine.Version, apiListener.Addr(), adminListener.Addr(), c.DataDir)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	for _, e := range app.Engines() {
+	for _, e := range app.FoundEngines() {
 		if e.Spec().Enabled {
 			go func(e *engine.Engine) {
 				if d := e.Warm(ctx); d != nil {
