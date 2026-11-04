@@ -31,6 +31,8 @@
       "sha256": "aa4ee9bd0f03ce7217720c82884ad67d09430f0c39027de824575ca50df9c60e"
     }
   },
+  "binary_source_commit": "abbc4ee8883334818e36c5b37d4c36a490740ac9",
+  "binary_source_tree_sha256": "dc075adbf05e6bc29771b0ba55869d38c9e5ee56e62dde2e5bec68ee25ebdfe1",
   "build_environment": {
     "CGO_ENABLED": "0",
     "GOAMD64": "v1",
@@ -46,15 +48,16 @@
   "built_at_utc": "2026-11-04T00:46:13+00:00",
   "edition": "community",
   "licenses_sha256": "cc9a50802652b3f51aaac667556c6cf9364b55eebe5e8f17be0878f70016ff5f",
+  "packaged_at_utc": "2026-11-04T00:46:13+00:00",
   "service": "acalc-engine",
-  "source_commit": "abbc4ee8883334818e36c5b37d4c36a490740ac9",
+  "source_commit": "0e2ec81888f2c2f3b8305a8d6113ec277203dddd",
   "source_input_sha256": {
     ".gitignore": "1cb40c4d8f154bbcf90dcf2aa223d136d357c162027072bb0c019f12e2f60748",
     "CONTRIBUTING.md": "0c3b9270eeda2d12a4a16c5c216ba5ac0053436510aba8a4d96ffd82f52631b4",
     "COPYRIGHT": "5bc759b0e9a0bc84d39ec99253cbc0bd445571fcc871dcb8c6c6a35d50581689",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "Makefile": "903819b3ff6e91f75392350a733acb656dbcb9d92039bbcd52d65d99f11df71a",
-    "README.md": "8da9397d79bf990b3160a1d23c887d80cc8568189c18bcfdb78af91ec7114e49",
+    "README.md": "c054fbb39baa5e7eee56cb7b36d6779e5af55759f983288af44c80ac47ecc00a",
     "THIRD_PARTY_NOTICES.md": "ec5e5ea18e88a2bec4dedf2e2a069a655819b1c60386d17b0c3d15fc999ad62b",
     "admin.go": "f74e22162c2b3c807d654c2dee834bdc1bb7f56b88d1b622fa6992d659cd9820",
     "admin_ui.go": "1f5b158ea51e38b13f47d254d2bf13dc206c4d68530b40ad7d55eceba10aa030",
@@ -185,7 +188,7 @@
     "util.go": "a421663b924f5b48778d279029bde8a09dd7619247aa7832793d020a2d3862e5"
   },
   "source_repository": "https://github.com/coloradoanalytics/acalc-engine",
-  "source_tree_sha256": "dc075adbf05e6bc29771b0ba55869d38c9e5ee56e62dde2e5bec68ee25ebdfe1",
+  "source_tree_sha256": "eaccff46d0c22d724728766a8ffe4fd8407d3871b7e1acec79d19f1d5844cda4",
   "toolchains": {
     "go": "go version go1.27.2 linux/amd64",
     "node": "v24.22.0",
