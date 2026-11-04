@@ -54,7 +54,8 @@ edition has no farm routes.
 `version` at the top level identifies the service. Each `engines[].version`
 identifies that engine's own ready `hello` handshake; it is null until the engine
 is ready, and is cleared if the engine stops, fails or is reconfigured.
-Health returns cached state and never starts an engine.
+Health returns cached state and never starts an engine. A configured engine whose
+program is not installed is omitted from `engines`; this is not an error.
 
 `GET /v1/engines` attempts to warm enabled engines concurrently (at most four
 startups at once, with a shared five-second/request deadline). Disabled engines

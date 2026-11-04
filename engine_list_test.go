@@ -22,10 +22,15 @@ func TestInstalledEngineVersionsAndReadiness(t *testing.T) {
 		s.Engines = []EngineSpec{first, second, {Name: "missing", Path: missing, Enabled: true}, disabled}
 	})
 	_, health := get(t, server, "/healthz")
+	names := []string{}
 	for _, value := range health["engines"].([]any) {
+		names = append(names, str(obj(value)["name"]))
 		if obj(value)["version"] != nil {
 			t.Fatal("health fabricated an engine version before handshake")
 		}
+	}
+	if got := strings.Join(names, ","); got != "first,second,disabled" {
+		t.Fatalf("health must omit an engine that is not installed and keep the others: %s", got)
 	}
 	if a.Engine("first").Status().Starts != 0 {
 		t.Fatal("health must not start processes")
