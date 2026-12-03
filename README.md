@@ -8,9 +8,9 @@ interpret calculation inputs or results.
 ## Download and run
 
 New to Acalc? Start with the **[QGIS plugin and complete setup guide](https://github.com/coloradoanalytics/acalc-qgis#install-and-run-acalc)**.
-Download [acalc-qgis-0.8.4.zip](https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.8.4/acalc-qgis-0.8.4.zip), leave it zipped, and install it in QGIS
+Download [acalc-qgis-0.9.0.zip](https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.9.0/acalc-qgis-0.9.0.zip), leave it zipped, and install it in QGIS
 via **Plugins → Manage and Install Plugins → Install from ZIP**. Enable **Acalc**
-and open **Plugins → Acalc → Acalc**. QGIS 3.34 or later in the 3.x series is required.
+and open **Plugins → Acalc → Acalc**. QGIS 3.34+ or QGIS 4 is required.
 
 Download **both files for your computer**. You do not need Git, Go, Rust or Node.js.
 The **[releases folder](releases/README.md)** lists the current version,

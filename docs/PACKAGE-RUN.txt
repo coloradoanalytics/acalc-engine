@@ -2,7 +2,7 @@ Acalc Engine Community - quick start
 
 Start with the QGIS plugin and complete setup guide:
 https://github.com/coloradoanalytics/acalc-qgis#install-and-run-acalc
-Plugin ZIP: https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.8.4/acalc-qgis-0.8.4.zip
+Plugin ZIP: https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.9.0/acalc-qgis-0.9.0.zip
 Keep the plugin ZIP zipped and install it through QGIS Plugins > Manage and
 Install Plugins > Install from ZIP. Enable Acalc and open its panel.
 
