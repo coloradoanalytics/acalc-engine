@@ -28,6 +28,4 @@
 *.gpkg-shm
 *.gpkg-journal
 
-.team/
-
 .codex/
