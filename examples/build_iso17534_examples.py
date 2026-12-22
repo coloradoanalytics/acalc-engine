@@ -224,8 +224,8 @@ def build(args):
             shutil.copy2(path, stage / path.name)
         for case in fixture["cases"]:
             build_case(stage, case, fixture, reference_hash)
-        # Upgraded source-model backups are not part of the public examples.
-        for backup in stage.glob("*.schema-*-backup-*.gpkg"):
+        # The originals kept by the upgrade are not part of the public examples.
+        for backup in stage.glob("*.schema-*.gpkg"):
             backup.unlink()
         manifest = {
             "description": "ISO/TR 17534-3:2015 T01-T19 Acalc example projects with published reference Measurements",
