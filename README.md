@@ -8,7 +8,7 @@ interpret calculation inputs or results.
 ## Download and run
 
 New to Acalc? Start with the **[QGIS plugin and complete setup guide](https://github.com/coloradoanalytics/acalc-qgis#install-and-run-acalc)**.
-Download [acalc-qgis-0.9.0.zip](https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.9.0/acalc-qgis-0.9.0.zip), leave it zipped, and install it in QGIS
+Download [acalc-qgis-0.10.0.zip](https://github.com/coloradoanalytics/acalc-qgis/raw/refs/heads/main/releases/0.10.0/acalc-qgis-0.10.0.zip), leave it zipped, and install it in QGIS
 via **Plugins → Manage and Install Plugins → Install from ZIP**. Enable **Acalc**
 and open **Plugins → Acalc → Acalc**. QGIS 3.34+ or QGIS 4 is required.
 
@@ -18,14 +18,14 @@ checksums, provenance and install instructions.
 
 | Computer | Acalc Engine service | ISO calculation engine |
 | --- | --- | --- |
-| Linux x86-64 | [acalc-engine-0.1.4-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-linux-x86_64.tar.gz) | [engine-iso-0.1.4-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.4/engine-iso-0.1.4-linux-x86_64.tar.gz) |
-| Windows x86-64 | [acalc-engine-0.1.4-windows-x86_64.zip](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-windows-x86_64.zip) | [engine-iso-0.1.4-windows-x86_64.zip](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.1.4/engine-iso-0.1.4-windows-x86_64.zip) |
+| Linux x86-64 | [acalc-engine-0.1.4-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-linux-x86_64.tar.gz) | [engine-iso-0.2.0-linux-x86_64.tar.gz](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.2.0/engine-iso-0.2.0-linux-x86_64.tar.gz) |
+| Windows x86-64 | [acalc-engine-0.1.4-windows-x86_64.zip](https://github.com/coloradoanalytics/acalc-engine/raw/refs/heads/main/releases/0.1.4/acalc-engine-0.1.4-windows-x86_64.zip) | [engine-iso-0.2.0-windows-x86_64.zip](https://github.com/coloradoanalytics/engine-iso/raw/refs/heads/main/releases/0.2.0/engine-iso-0.2.0-windows-x86_64.zip) |
 
 1. Extract the **service archive** into a writable folder.
 2. Extract the entire ISO engine archive **into the included `engines/` folder**.
    Keep its extracted folder, executable name and license file together. For example:
-   `engines/engine-iso-0.1.4-linux-x86_64/engine-iso-0.1.4` on Linux, or
-   `engines/engine-iso-0.1.4-windows-x86_64/engine-iso-0.1.4.exe` on Windows.
+   `engines/engine-iso-0.2.0-linux-x86_64/engine-iso-0.2.0` on Linux, or
+   `engines/engine-iso-0.2.0-windows-x86_64/engine-iso-0.2.0.exe` on Windows.
    Windows **Extract All** may add another folder; both layouts are supported.
 3. Start `acalc-engine.exe` on Windows, or run `./acalc-engine` from the service folder
    in a Linux terminal. The service also works when launched from another folder.
